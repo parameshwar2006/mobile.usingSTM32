@@ -188,6 +188,7 @@ void LED_SetMusicSync(uint8_t beat_step)
     for (uint8_t i = 0U; i < LED_COUNT; i++) {
         write_hw((LedId_t)i, ((beat_step & (1U << i)) != 0U) || ((beat_step % LED_COUNT) == i));
     }
+    LED_SetRGB((beat_step & 1U) != 0U, (beat_step & 2U) != 0U, (beat_step & 4U) != 0U);
 }
 
 void LED_SetEffectsEnabled(bool enabled)

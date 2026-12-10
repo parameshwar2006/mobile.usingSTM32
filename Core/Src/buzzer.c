@@ -82,6 +82,10 @@ static void apply_freq(uint16_t freq_hz)
     } else if (freq_hz > 15000U) {
         freq_hz = 15000U;
     }
+    /* Shift low notes up one octave into the louder piezo resonant band */
+    if (freq_hz < 1100U) {
+        freq_hz = (uint16_t)(freq_hz * 2U);
+    }
 
     uint32_t tim_clk = get_tim3_clock_hz();
     /* Target 1 MHz timer counter tick (1 us resolution) */

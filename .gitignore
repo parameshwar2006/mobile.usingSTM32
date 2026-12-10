@@ -1,0 +1,13 @@
+build/
+Debug/
+Release/
+*.o
+*.d
+*.lst
+*.su
+*.cyclo
+*.map
+*.elf
+*.hex
+*.bin
+*.zip
